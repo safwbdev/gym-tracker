@@ -90,7 +90,7 @@ function SetRow({ set, onUpdate, onRemove, index }: {
 function ExercisePicker({ open, onClose, onSelect }: {
   open: boolean; onClose: () => void; onSelect: (id: string) => void;
 }) {
-  const { exercises, searchQuery, setSearch, getFiltered } = useExerciseStore();
+  const { searchQuery, setSearch, getFiltered } = useExerciseStore();
   const filtered = getFiltered();
 
   return (

@@ -21,7 +21,7 @@ import {
   loginAsDemo as serviceLoginAsDemo,
 } from '../features/auth/authService';
 import type { LocalUser, RegisterPayload, OnboardingChoice } from '../features/auth/auth.types';
-import type { UserSettings, Goal } from '../types';
+import type { UserSettings } from '../types';
 
 // Store shape
 
