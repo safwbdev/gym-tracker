@@ -9,7 +9,7 @@
  */
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { STORAGE_KEYS, storageService } from '../services/storageService';
+import { STORAGE_KEYS } from '../services/storageService';
 import {
   loginUser,
   logoutUser,

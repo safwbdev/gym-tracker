@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { WorkoutTemplate, Program, TemplateExercise, ProgramDay } from '../types';
+import type { WorkoutTemplate, Program, TemplateExercise } from '../types';
 import { storageService, STORAGE_KEYS } from '../services/storageService';
 import { generateId, isoNow } from '../lib/utils';
 

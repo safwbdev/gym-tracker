@@ -4,7 +4,6 @@ import { Plus, Copy, Trash2, ChevronRight, Dumbbell, Edit, X, Check, GripVertica
 import { useProgramStore } from '../../store/programStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { useAuthStore } from '../../store/authStore';
-import { useWorkoutStore } from '../../store/workoutStore';
 import { useToast } from '../../hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
@@ -14,7 +13,6 @@ import { Badge } from '../../components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../../components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs';
 import { Separator } from '../../components/ui/separator';
-import { ProgramsSkeleton } from '../../components/PageSkeletons';
 import { EmptyState } from '../../components/EmptyState';
 import type { WorkoutTemplate, TemplateExercise } from '../../types';
 import { cn } from '../../lib/utils';
@@ -200,7 +198,7 @@ function ProgramsTab() {
             </CardHeader>
             <CardContent className="pb-4 space-y-4">
               <div className="grid grid-cols-7 gap-1">
-                {program.days.sort((a, b) => [1,2,3,4,5,6,0].indexOf(a.dayOfWeek) - [1,2,3,4,5,6,0].indexOf(b.dayOfWeek)).map(day => {
+                {program.days.sort((a, b) => [1, 2, 3, 4, 5, 6, 0].indexOf(a.dayOfWeek) - [1, 2, 3, 4, 5, 6, 0].indexOf(b.dayOfWeek)).map(day => {
                   const tmpl = templates.find(t => t.id === day.templateId);
                   return (
                     <div key={day.id} className={cn('flex flex-col items-center rounded-lg py-2 px-1 text-center', day.isRestDay ? 'bg-muted/30' : 'bg-primary/10 border border-primary/20')}>

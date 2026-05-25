@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
-  format, startOfMonth, endOfMonth, eachDayOfInterval,
+  format, startOfMonth, eachDayOfInterval,
   isSameMonth, isToday, startOfWeek, addDays, parseISO, isSameDay,
 } from 'date-fns';
 import { ChevronLeft, ChevronRight, Calendar, Dumbbell, ClipboardList } from 'lucide-react';

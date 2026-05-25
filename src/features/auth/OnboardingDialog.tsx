@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Dumbbell, Sparkles, ArrowRight, Loader2 } from 'lucide-react';
+import { Dumbbell, Sparkles, Loader2 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
-import { Button } from '../../components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../../components/ui/dialog';
 import type { OnboardingChoice } from './auth.types';
 
@@ -16,7 +15,7 @@ export function OnboardingDialog() {
   };
 
   return (
-    <Dialog open={pendingOnboarding} onOpenChange={() => {}}>
+    <Dialog open={pendingOnboarding} onOpenChange={() => { }}>
       <DialogContent className="max-w-md" onPointerDownOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle className="text-xl">Welcome to PulseTrack!</DialogTitle>
