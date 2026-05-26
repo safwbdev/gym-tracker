@@ -4,20 +4,22 @@ import { format, parseISO } from 'date-fns';
 import { Activity, Clock, Dumbbell, TrendingUp } from 'lucide-react';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
+import { useWeightUnit } from '../../hooks/use-weight-unit';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { HistorySkeleton } from '../../components/PageSkeletons';
 import { EmptyState } from '../../components/EmptyState';
-import { formatDuration, formatWeight } from '../../lib/utils';
+import { formatDuration } from '../../lib/utils';
 
 export function HistoryPage() {
   const { sessions, isLoading } = useWorkoutStore();
-  const getById = useExerciseStore((s) => s.getById);
+  const getById  = useExerciseStore((s) => s.getById);
+  const { formatWeight } = useWeightUnit();
   const navigate = useNavigate();
 
   const completed = useMemo(
-    () => sessions.filter((s) => s.status === 'completed').sort((a, b) => b.startedAt.localeCompare(a.startedAt)),
+    () => sessions.filter(s => s.status === 'completed').sort((a, b) => b.startedAt.localeCompare(a.startedAt)),
     [sessions]
   );
 
@@ -31,22 +33,14 @@ export function HistoryPage() {
       </motion.div>
 
       {completed.length === 0 ? (
-        <EmptyState
-          icon={Activity}
-          title="No workouts yet"
+        <EmptyState icon={Activity} title="No workouts yet"
           description="Completed sessions will appear here. Start tracking to build your history."
-          action={{ label: 'Start a workout', onClick: () => navigate('/app/workout') }}
-          size="lg"
-        />
+          action={{ label: 'Start a workout', onClick: () => navigate('/app/workout') }} size="lg" />
       ) : (
         <div className="space-y-3">
           {completed.map((session, i) => (
-            <motion.div
-              key={session.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: Math.min(i * 0.04, 0.3), duration: 0.25 }}
-            >
+            <motion.div key={session.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: Math.min(i * 0.04, 0.3), duration: 0.25 }}>
               <Card className="hover:border-border/80 transition-colors">
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between gap-3 mb-3">
@@ -61,9 +55,9 @@ export function HistoryPage() {
 
                   <div className="grid grid-cols-3 gap-2 text-center mb-3">
                     {[
-                      { icon: Clock, value: formatDuration(session.durationSeconds), label: 'Duration' },
-                      { icon: Dumbbell, value: session.totalSets, label: 'Sets' },
-                      { icon: TrendingUp, value: formatWeight(Math.round(session.totalVolume)), label: 'Volume' },
+                      { icon: Clock,     value: formatDuration(session.durationSeconds),            label: 'Duration' },
+                      { icon: Dumbbell,  value: session.totalSets,                                  label: 'Sets'     },
+                      { icon: TrendingUp,value: formatWeight(Math.round(session.totalVolume)),      label: 'Volume'   },
                     ].map(({ icon: Icon, value, label }) => (
                       <div key={label} className="rounded-lg bg-muted/50 px-2 py-2">
                         <Icon className="h-3.5 w-3.5 text-muted-foreground mx-auto mb-1" />
@@ -77,9 +71,9 @@ export function HistoryPage() {
                     <div className="flex flex-wrap gap-1.5">
                       {session.exercises.slice(0, 4).map((ex) => {
                         const exercise = getById(ex.exerciseId);
-                        return exercise ? (
-                          <Badge key={ex.id} variant="secondary" className="text-xs">{exercise.name}</Badge>
-                        ) : null;
+                        return exercise
+                          ? <Badge key={ex.id} variant="secondary" className="text-xs">{exercise.name}</Badge>
+                          : null;
                       })}
                       {session.exercises.length > 4 && (
                         <Badge variant="outline" className="text-xs">+{session.exercises.length - 4} more</Badge>

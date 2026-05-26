@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../auth/useAuth';
+import { useWeightUnit } from '../../hooks/use-weight-unit';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useWorkoutStats } from '../../hooks/use-workout-stats';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/card';
@@ -26,9 +27,10 @@ export function ProfilePage() {
   const sessions = useWorkoutStore((s) => s.sessions);
   const { toast } = useToast();
   const [editingName, setEditingName] = useState(false);
-  const [name, setName]               = useState(user?.name ?? '');
+  const [name, setName] = useState(user?.name ?? '');
 
   const { completed, totalVolume, totalDurationSeconds } = useWorkoutStats(sessions);
+  const { formatWeight, weightUnit } = useWeightUnit();
 
   const handleSaveName = () => {
     if (name.trim().length < 2) return;
@@ -68,8 +70,8 @@ export function ProfilePage() {
 
             <div className="grid grid-cols-3 gap-3 mb-6 text-center">
               {[
-                { label: 'Workouts',    value: completed.length },
-                { label: 'kg lifted',  value: `${Math.round(totalVolume / 1000)}k` },
+                { label: 'Workouts', value: completed.length },
+                { label: `${weightUnit} lifted`, value: formatWeight(Math.round(totalVolume)) },
                 { label: 'Hrs trained', value: Math.round(totalDurationSeconds / 3600) },
               ].map(({ label, value }) => (
                 <div key={label} className="rounded-lg bg-muted/50 py-3">
@@ -115,7 +117,7 @@ export function ProfilePage() {
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
             {[
-              { label: 'Email',        value: user.email },
+              { label: 'Email', value: user.email },
               { label: 'Member since', value: new Date(user.createdAt).toLocaleDateString() },
               { label: 'Account type', value: isDemo ? 'Demo' : 'Local' },
             ].map(({ label, value }) => (
@@ -124,21 +126,6 @@ export function ProfilePage() {
                 <span className="font-medium">{value}</span>
               </div>
             ))}
-          </CardContent>
-        </Card>
-      </motion.div>
-
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Your data</CardTitle>
-            <CardDescription>100% private — stored only on this device</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-1.5 text-sm text-muted-foreground">
-            <p>Exercises and workouts stored in IndexedDB</p>
-            <p>Goals and settings stored in localStorage</p>
-            <p>Sessions persist between restarts (30-day expiry)</p>
-            <p>No data is ever sent to any server</p>
           </CardContent>
         </Card>
       </motion.div>
@@ -256,20 +243,6 @@ export function SettingsPage() {
                 </SelectContent>
               </Select>
             </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">About</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm text-muted-foreground space-y-1">
-            <p>PulseTrack v1.0.0 — All 10 phases complete</p>
-            <p>React 18 + TypeScript + Vite</p>
-            <p>shadcn/ui + Tailwind CSS + Framer Motion</p>
-            <p className="pt-1 text-primary/70">PWA-ready · Offline-first · Zero backend</p>
           </CardContent>
         </Card>
       </motion.div>

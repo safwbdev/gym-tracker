@@ -1,11 +1,12 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
-  format, startOfMonth, eachDayOfInterval,
+  format, startOfMonth, endOfMonth, eachDayOfInterval,
   isSameMonth, isToday, startOfWeek, addDays, parseISO, isSameDay,
 } from 'date-fns';
 import { ChevronLeft, ChevronRight, Calendar, Dumbbell, ClipboardList } from 'lucide-react';
 import { useWorkoutStore } from '../../store/workoutStore';
+import { useWeightUnit } from '../../hooks/use-weight-unit';
 import { useProgramStore } from '../../store/programStore';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
@@ -16,6 +17,7 @@ export function CalendarPage() {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDay, setSelectedDay] = useState<Date | null>(null);
   const { sessions } = useWorkoutStore();
+  const { formatWeight } = useWeightUnit();
   const { programs, templates } = useProgramStore();
 
   const completed = useMemo(
@@ -226,9 +228,9 @@ export function CalendarPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold">
-                  {Math.round(monthWorkouts.reduce((t, s) => t + s.totalVolume, 0) / 1000)}k
+                  {formatWeight(Math.round(monthWorkouts.reduce((t, s) => t + s.totalVolume, 0)))}
                 </p>
-                <p className="text-xs text-muted-foreground">kg lifted</p>
+                <p className="text-xs text-muted-foreground">volume</p>
               </div>
               <div>
                 <p className="text-2xl font-bold">

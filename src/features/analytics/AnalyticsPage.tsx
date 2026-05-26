@@ -3,6 +3,7 @@ import { BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContai
 import { TrendingUp, BarChart2, Calendar, Dumbbell } from 'lucide-react';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
+import { useWeightUnit } from '../../hooks/use-weight-unit';
 import { useWorkoutStats } from '../../hooks/use-workout-stats';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/tabs';
@@ -24,6 +25,7 @@ export function AnalyticsPage() {
   const sessions = useWorkoutStore((s) => s.sessions);
   const isLoading = useWorkoutStore((s) => s.isLoading);
   const getById = useExerciseStore((s) => s.getById);
+  const { weightUnit, formatWeight, toDisplayUnit } = useWeightUnit();
 
   const {
     completed,
@@ -62,7 +64,7 @@ export function AnalyticsPage() {
           <div className="grid gap-3 grid-cols-2 sm:grid-cols-4">
             {[
               { label: 'Total workouts', value: completed.length, icon: Dumbbell },
-              { label: 'Total volume', value: `${Math.round(totalVolume / 1000)}k kg`, icon: TrendingUp },
+              { label: 'Total volume', value: formatWeight(Math.round(totalVolume)), icon: TrendingUp },
               { label: 'Avg duration', value: `${avgDurationMinutes}m`, icon: Calendar },
               { label: 'Exercises used', value: uniqueExerciseCount, icon: BarChart2 },
             ].map(({ label, value, icon: Icon }, i) => (
@@ -96,7 +98,7 @@ export function AnalyticsPage() {
               <TabsContent value="volume" className="mt-4">
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-base">Weekly Volume (tonnes)</CardTitle>
+                    <CardTitle className="text-base">Weekly Volume ({weightUnit === 'lbs' ? 'klbs' : 'tonnes'})</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={240}>
@@ -104,7 +106,7 @@ export function AnalyticsPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                         <XAxis dataKey="week" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
                         <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
-                        <Tooltip {...CHART_STYLE} formatter={(v) => [`${v}t`, 'Volume']} />
+                        <Tooltip {...CHART_STYLE} formatter={(v) => [`${v}${weightUnit === 'lbs' ? 'k lbs' : 't'}`, 'Volume']} />
                         <Bar dataKey="volume" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>

@@ -3,18 +3,19 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Check, ChevronDown, ChevronUp, Timer, X, Play, Square } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
+import { useWeightUnit } from '../../hooks/use-weight-unit';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
-import { Card, CardContent, CardHeader } from '../../components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../components/ui/dialog';
 import { formatDuration } from '../../lib/utils';
 import { useToast } from '../../hooks/use-toast';
 import type { WorkoutSet } from '../../types';
 
-// WORKOUT TIMER
+// ─── WORKOUT TIMER ───────────────────────────────────────────────────────────
 function WorkoutTimer({ startedAt }: { startedAt: string }) {
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
@@ -31,13 +32,14 @@ function WorkoutTimer({ startedAt }: { startedAt: string }) {
   );
 }
 
-// SET ROW
+// ─── SET ROW ─────────────────────────────────────────────────────────────────
 function SetRow({ set, onUpdate, onRemove, index }: {
   set: WorkoutSet;
   onUpdate: (updates: Partial<WorkoutSet>) => void;
   onRemove: () => void;
   index: number;
 }) {
+  const { weightUnit } = useWeightUnit();
   const isCompleted = !!set.completedAt;
 
   return (
@@ -58,7 +60,7 @@ function SetRow({ set, onUpdate, onRemove, index }: {
         min={0}
         step={0.5}
       />
-      <span className="text-xs text-muted-foreground">kg</span>
+      <span className="text-xs text-muted-foreground">{weightUnit}</span>
 
       <Input
         type="number"
@@ -86,11 +88,11 @@ function SetRow({ set, onUpdate, onRemove, index }: {
   );
 }
 
-// ─── EXERCISE PICKER DIALOG
+// ─── EXERCISE PICKER DIALOG ──────────────────────────────────────────────────
 function ExercisePicker({ open, onClose, onSelect }: {
   open: boolean; onClose: () => void; onSelect: (id: string) => void;
 }) {
-  const { searchQuery, setSearch, getFiltered } = useExerciseStore();
+  const { exercises, searchQuery, setSearch, getFiltered } = useExerciseStore();
   const filtered = getFiltered();
 
   return (
@@ -130,7 +132,7 @@ function ExercisePicker({ open, onClose, onSelect }: {
   );
 }
 
-// EXERCISE CARD
+// ─── EXERCISE CARD ────────────────────────────────────────────────────────────
 function ExerciseCard({ sessionExercise }: { sessionExercise: ReturnType<typeof useWorkoutStore.getState>['activeSession'] extends null ? never : NonNullable<ReturnType<typeof useWorkoutStore.getState>['activeSession']>['exercises'][0] }) {
   const { addSet, updateSet, removeSet, removeExercise } = useWorkoutStore();
   const getById = useExerciseStore((s) => s.getById);
@@ -209,7 +211,7 @@ function ExerciseCard({ sessionExercise }: { sessionExercise: ReturnType<typeof 
   );
 }
 
-// MAIN WORKOUT PAGE
+// ─── MAIN WORKOUT PAGE ───────────────────────────────────────────────────────
 export function WorkoutPage() {
   const { currentUser } = useAuthStore();
   const { activeSession, startSession, completeSession, cancelSession, addExercise } = useWorkoutStore();

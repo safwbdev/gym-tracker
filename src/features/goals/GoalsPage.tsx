@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Target, Trophy, Trash2, Edit2, CheckCircle2 } from 'lucide-react';
 import { useGoalStore } from '../../store/goalStore';
 import { useAuthStore } from '../../store/authStore';
+import { useWeightUnit } from '../../hooks/use-weight-unit';
 import { Card, CardContent } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -23,6 +24,7 @@ const GOAL_TYPE_LABELS: Record<GoalType, string> = {
 
 export function GoalsPage() {
   const { currentUser } = useAuthStore();
+  const { weightUnit } = useWeightUnit();
   const { goals, createGoal, updateProgress, deleteGoal } = useGoalStore();
   const [createOpen, setCreateOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -210,7 +212,16 @@ export function GoalsPage() {
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label>Type</Label>
-                <Select value={form.type} onValueChange={v => setForm(f => ({ ...f, type: v as GoalType }))}>
+                <Select value={form.type} onValueChange={v => setForm(f => {
+                    const isWeightGoal = ['strength', 'weight_loss', 'weight_gain'].includes(v);
+                    return {
+                      ...f,
+                      type: v as GoalType,
+                      unit: f.unit === '' || ['kg', 'lbs'].includes(f.unit)
+                        ? (isWeightGoal ? weightUnit : f.unit)
+                        : f.unit,
+                    };
+                  })}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     {Object.entries(GOAL_TYPE_LABELS).map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}
